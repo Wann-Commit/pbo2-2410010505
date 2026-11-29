@@ -224,3 +224,21 @@ Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada 
  
 ### Deklarasi Penggunaan AI
 Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada kesalahan dalam pengumpulan penugasan kedepannya. Serta membantu dalam penulisan README.md
+
+## P10 - Class Diagram dan Struktur Proyek MVC
+
+
+### Eksperimen Praktikum 6
+
+1. Saat aplikasi dibuka, tampil jendela dengan tabel kosong dan label status "Menampilkan 0 buku", karena `new BukuDaoMemori()` tidak berisi data contoh. Kelas yang perlu diubah hanya `AplikasiBuku`, yaitu satu baris pembuatan DAO di method `main`. `BukuDaoMemori`, `BukuController`, dan `PanelBuku` tidak diubah, karena controller hanya mengenal interface `BukuDao`.
+
+2. Muncul dialog peringatan bahwa kode PBO-001 sudah dipakai buku lain. Setelah dialog ditutup, form tambah buku terbuka kembali dengan isian yang tadi diketik, sehingga pengguna tidak perlu mengetik ulang.
+
+3. Kelas yang harus diimpor `PanelBuku` adalah `BukuDao` dari paket `id.ac.uniska.pbo2.siperpus.dao`. Hal ini melanggar pola MVC karena view tidak boleh memanggil DAO secara langsung dan DAO tidak boleh mengenal komponen Swing. Jika view memegang DAO, view menjadi bergantung pada cara data disimpan dan ikut berubah saat penyimpanan diganti (misalnya ke `BukuDaoJdbc`). Keputusan seperti konfirmasi hapus dan pemuatan ulang tabel juga berpindah dari controller ke view.
+
+4. `BukuDaoMemori` langsung error. Kelas ini `implements BukuDao`, sedangkan method `stokHabis()` yang baru ditambahkan di interface belum ditulis di `BukuDaoMemori`, sehingga muncul pesan bahwa kelas tidak meng-override abstract method. `BukuController` tidak error karena hanya memakai `BukuDao`, tidak mengimplementasikannya. Error muncul saat kompilasi, sebelum aplikasi dijalankan.
+
+5. Kelas yang perlu diubah adalah `PanelBuku` dan `BukuController`. Di `PanelBuku` ditambahkan getter untuk `cetakButton`. Di `BukuController` ditambahkan pemasangan listener pada tombol itu di konstruktor dan method `cetak()`. Aksinya tidak ditulis di `PanelBuku` karena view hanya menampilkan dan menyediakan akses ke komponen, sedangkan keputusan apa yang terjadi saat tombol ditekan ada di controller.
+
+### Deklarasi Penggunaan AI
+Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada kesalahan dalam pengumpulan penugasan kedepannya. Serta membantu dalam penulisan README.md
