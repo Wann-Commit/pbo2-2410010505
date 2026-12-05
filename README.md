@@ -240,5 +240,23 @@ Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada 
 
 5. Kelas yang perlu diubah adalah `PanelBuku` dan `BukuController`. Di `PanelBuku` ditambahkan getter untuk `cetakButton`. Di `BukuController` ditambahkan pemasangan listener pada tombol itu di konstruktor dan method `cetak()`. Aksinya tidak ditulis di `PanelBuku` karena view hanya menampilkan dan menyediakan akses ke komponen, sedangkan keputusan apa yang terjadi saat tombol ditekan ada di controller.
 
+## P11 - Akses Database dengan JDBC
+
+### Keluaran CrudAnggotaKonsol
+
+![Keluaran CrudAnggotaKonsol](/img/ssCrudAnggotaKonsol1.png)
+
+
+### Eksperimen Praktikum 6
+
+1. Setelah MySQL di Laragon dihentikan (Stop), `UjiKoneksi` menampilkan pesan `Koneksi gagal: Communications link failure`. Aplikasi tidak dapat menjangkau server MySQL karena server tidak aktif, sehingga `SQLException` ditangkap oleh blok `catch` di `UjiKoneksi`.
+
+2. Exception yang terjadi adalah `IllegalStateException` dengan pesan `File config.properties tidak ditemukan. Salin config.example.properties menjadi config.properties.` Exception ini dilempar dari method `bacaKonfigurasi()` di kelas `KoneksiDatabase`, karena `Files.exists(FILE_KONFIGURASI)` bernilai false saat file sudah diganti namanya menjadi `config.txt`.
+
+3. INSERT ditolak karena di tabel `buku` sudah ada buku dengan kode `PBO-001`. Constraint yang bekerja adalah `UNIQUE` pada kolom `kode` (`kode VARCHAR(10) NOT NULL UNIQUE`), sehingga MySQL menolak dua baris dengan kode yang sama. Exception yang muncul adalah `SQLIntegrityConstraintViolationException: Duplicate entry 'PBO-001' for key 'buku.kode'`, dilempar dari method `tambah()` saat `executeUpdate()` dijalankan.
+
+4. Muncul `java.sql.SQLException: No value specified for parameter 1`. Query di `cariJudul` memiliki satu tanda tanya (`LIKE ?`) yang nilainya diisi oleh `ps.setString(1, ...)`. Setelah baris itu dihapus, parameter 1 masih kosong saat `executeQuery()` dipanggil, sehingga `PreparedStatement` tidak dapat mengirim query ke MySQL.
+
+
 ### Deklarasi Penggunaan AI
 Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada kesalahan dalam pengumpulan penugasan kedepannya. Serta membantu dalam penulisan README.md
