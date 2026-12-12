@@ -257,6 +257,20 @@ Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada 
 
 4. Muncul `java.sql.SQLException: No value specified for parameter 1`. Query di `cariJudul` memiliki satu tanda tanya (`LIKE ?`) yang nilainya diisi oleh `ps.setString(1, ...)`. Setelah baris itu dihapus, parameter 1 masih kosong saat `executeQuery()` dipanggil, sehingga `PreparedStatement` tidak dapat mengirim query ke MySQL.
 
+## P12 - Integrasi GUI dan Database dengan DAO
+ 
+### Eksperimen
+ 
+1. Data buku yang ditambahkan tersimpan ke dalam database, sehingga data tetap tersimpan saat aplikasi ditutup.
+ 
+2. Penghapusan ditolak karena buku sedang dipinjam. Pesan tersebut berasal dari `DataAksesException`.
+ 
+3. Data buku gagal dibaca, dengan pesan `Communications link failure`.
+ 
+4. Karena data diubah langsung di HeidiSQL, data di aplikasi juga ikut berubah.
+ 
+5. Aplikasi tidak bisa dijalankan saat MySQL mati, karena diganti dengan `BukuDaoMemori.denganContoh`, sedangkan aplikasi sudah memakai database.
+
 
 ### Deklarasi Penggunaan AI
 Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada kesalahan dalam pengumpulan penugasan kedepannya. Serta membantu dalam penulisan README.md
