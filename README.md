@@ -271,6 +271,60 @@ Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada 
  
 5. Aplikasi tidak bisa dijalankan saat MySQL mati, karena diganti dengan `BukuDaoMemori.denganContoh`, sedangkan aplikasi sudah memakai database.
 
+## P13 - Exception Handling dan Unit Test
+
+### Eksperimen Praktikum 6
+
+1. Ubah `DENDA_PER_HARI` menjadi 2000.
+
+   Test yang gagal:
+   ```
+   PeminjamanServiceTest.hitungDendaSesuaiHariTerlambat(int, long)[3]
+   org.opentest4j.AssertionFailedError: expected: <2000> but was: <1000>
+   ```
+   Test ini gagal karena denda yang dihitung `hitungDenda` tidak lagi sama dengan nilai yang diharapkan test (Rp1.000 per hari). Test lain yang memakai tarif lama, seperti `kembaliTerlambatDikenaiDenda` yang mengharapkan Rp3.000, ikut terpengaruh. Artinya test berfungsi sebagai pengaman: jika aturan bisnis berubah, test langsung memberi tahu bahwa ada perilaku yang berbeda dari spesifikasi.
+
+2. Ganti `Math.max(0, hariTerlambat) * DENDA_PER_HARI` menjadi `hariTerlambat * DENDA_PER_HARI`.
+
+   Test yang gagal:
+   ```
+   PeminjamanServiceTest.hitungDendaSesuaiHariTerlambat(int, long)[1]
+   org.opentest4j.AssertionFailedError: expected: <0> but was: <-2000>
+   ```
+   Data test `-2, 0` berarti buku dikembalikan 2 hari sebelum jatuh tempo. Tanpa `Math.max(0, ...)`, selisih hari bernilai negatif sehingga denda menjadi -2000. Kegagalan ini berarti pengembalian lebih awal akan menghasilkan denda negatif. `Math.max(0, ...)` memastikan denda minimal 0.
+
+3. Jadikan pemeriksaan `sudahKembali()` pada `kembalikan` sebagai komentar.
+
+   Test yang gagal:
+   ```
+   PeminjamanServiceTest.kembalikanDuaKaliDitolak
+   AturanPeminjamanException tobe thrown, but nothing was thrown
+   ```
+   Tanpa pemeriksaan tersebut, peminjaman yang sudah dikembalikan bisa diproses lagi tanpa penolakan, sehingga `assertThrows` tidak menemukan exception. Dampaknya, stok buku bisa bertambah setiap kali tombol Kembalikan ditekan, padahal buku fisiknya hanya satu. Karena itu test ini juga memeriksa stok tidak bertambah dua kali.
+
+4. Hapus anotasi `@BeforeEach` pada `PeminjamanServiceTest`.
+
+   Hasilnya 1 failure dan 7 error:
+   ```
+   Failures:
+     PeminjamanServiceTest.pinjamDitolakJikaAnggotaTidakAda:90 Unexpected exception type thrown,
+     expected: <...AturanPeminjamanException> but was: <java.lang.NullPointerException>
+   Errors:
+     PeminjamanServiceTest.kembaliTepatWaktu:97 NullPointer Cannot invoke "...Anggota.id()" because "this.anggota" is null
+     PeminjamanServiceTest.kembaliTerlambatDikenaiDenda:109 NullPointer ... "this.anggota" is null
+     PeminjamanServiceTest.kembalikanDuaKaliDitolak:120 NullPointer ... "this.anggota" is null
+     PeminjamanServiceTest.pinjamDitolakJikaMencapaiBatas:78 NullPointer ... "this.bukuDao" is null
+     PeminjamanServiceTest.pinjamDitolakJikaStokHabis:68 NullPointer ... "this.buku" is null
+     PeminjamanServiceTest.pinjamMengurangiStokDanMenetapkanJatuhTempo:58 NullPointer ... "this.anggota" is null
+     PeminjamanServiceTest.tanggalKembaliSebelumPinjamDitolak:131 NullPointer ... "this.anggota" is null
+   ```
+   Method `siapkanData()` yang berfungsi menyiapkan `bukuDao`, `service`, `buku`, dan `anggota` tidak pernah dijalankan, sehingga semua atribut bernilai `null` dan memunculkan `NullPointerException`. Test `hitungDendaSesuaiHariTerlambat` tetap lulus karena hanya memanggil method static `hitungDenda` yang tidak butuh data persiapan. Satu test berstatus failure, bukan error, karena `assertThrows` mengharapkan `AturanPeminjamanException`, tetapi yang muncul `NullPointerException`.
+
+   ### Keluaran Test Result
+
+![Keluaran TestResult](/img/hasilTest_p13.png.png)
+
+
 
 ### Deklarasi Penggunaan AI
 Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada kesalahan dalam pengumpulan penugasan kedepannya. Serta membantu dalam penulisan README.md
