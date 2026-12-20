@@ -322,7 +322,7 @@ Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada 
 
    ### Keluaran Test Result
 
-![Keluaran TestResult](/img/hasilTest_p13.png.png)
+![Keluaran TestResult](/img/hasilTest_p13.png)
 
 
 
