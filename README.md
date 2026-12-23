@@ -324,6 +324,28 @@ Saya menggunakan AI untuk membantu memahami modul lebih mendalam agar tidak ada 
 
 ![Keluaran TestResult](/img/hasilTest_p13.png)
 
+## P14 - Transaksi, Laporan, dan Uji Kegunaan
+
+### Eksperimen Praktikum 6
+
+1. Data tidak muncul pada tabel peminjaman, tetapi aplikasi tetap berjalan.
+
+2. Muncul pesan "... sudah meminjam 3 buku. Kembalikan 1 buku". Pesan tersebut dihasilkan oleh `PeminjamanService`.
+
+3. Karena ada `stateChanged` pada `JendelaUtama`, data dimuat ulang setiap ada yang mengembalikan buku.
+
+### Eksperimen Tugas 2
+
+1. Karena ada filter rentang waktu, jika memilih rentang waktu yang berbeda, data yang terfilter kemungkinan juga berbeda.
+
+2. Bisa.
+
+3. Sudah sesuai.
+
+### Hasil Test
+
+![Hasil test P14](/img/hasilTest_p14.png)
+
 
 
 ### Deklarasi Penggunaan AI
